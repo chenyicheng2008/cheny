@@ -236,11 +236,18 @@ EPS 分數與命中規則），終端機印出分數分布、各產業平均分�
 `--download-xbrl`。所以 clone 下來即可評分，只剩母體、股價、股利、董監持股要連線取得。
 執行畫面會標出哪幾季來自精簡事實檔。
 
+目前內容（2026-12-17 重建）：2021Q4–2025Q4 五個年報檔、2026Q2、2026Q3，共 494,504 列、3.5 MB。
+保留 2026Q2 是為了讓基準日早於 11/14 的執行（TTM 仍用 Q2）也不必下載 zip。
+2026Q3 只有 2,057 份申報是正常的：興櫃與公發公司只申報半年報，Q3 比 Q2 少約 600 家。
+
 更新方式（在有 zip 的電腦上）：
 
 ```bash
-PYTHONPATH=src python -m twfactor build-snapshot --cache-dir .xbrlcache --as-of 2026-09-15
+PYTHONPATH=src python -m twfactor build-snapshot --cache-dir .xbrlcache --as-of 2026-12-17
 ```
+
+`build-snapshot` 只放進該基準日需要的季別；要像現在這樣保留較舊的期中季，
+改用 `twfactor.sources.xbrl.build_snapshot` 傳入 `.xbrlcache` 裡全部的 zip。
 
 ⚠ 在 `xbrl_fields.yaml` 新增元素後要重建精簡事實檔，否則新元素在沒有 zip 的環境一律解析不到（標 N/A）。
 ⚠ 季別會隨時間前進（例如 11/14 後 TTM 改用 Q3 檔），精簡事實檔沒有該季時，程式會要求下載。
