@@ -252,6 +252,11 @@ PYTHONPATH=src python -m twfactor build-snapshot --cache-dir .xbrlcache --as-of 
 ⚠ 在 `xbrl_fields.yaml` 新增元素後要重建精簡事實檔，否則新元素在沒有 zip 的環境一律解析不到（標 N/A）。
 ⚠ 季別會隨時間前進（例如 11/14 後 TTM 改用 Q3 檔），精簡事實檔沒有該季時，程式會要求下載。
 
+**給其他 Session／聊天視窗用的 PROMPT**（`docs/prompts/`）：
+
+- `XBRL財報查詢_PROMPT.md`：本機 `.xbrlcache` 優先，再用精簡事實檔，最後才下載整批檔。
+- `XBRL財報查詢_PROMPT_僅GitHub.md`：只用本 repo 的精簡事實檔，不需本機檔案或連線 MOPS，雲端 Session 可用。
+
 ### 現金股利
 
 | 市場 | 端點 | 備註 |
